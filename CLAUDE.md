@@ -48,6 +48,19 @@ For agents, the 1Password setup from `https://www.1password.dev/agent-setup/prom
 
 The Firebase *web* config in `front-end/src/firebase.js` is public by design and is not a secret.
 
+
+## Google Cloud documentation on the owner's Mac
+
+The Google Cloud Developer plugin uses the Developer Knowledge API to look up Google Cloud documentation. This is optional tooling for Claude. Blogify's local server, tests, and App Engine deployment do not require the documentation key.
+
+When you need the plugin in Claude Desktop, run this in Terminal:
+
+```sh
+launchctl kickstart "gui/$(id -u)/com.ronirachmani.devknowledge-env"
+```
+
+Approve Touch ID if 1Password asks. Once the job finishes, open Claude Desktop or quit and reopen it if it was already running so it picks up the key. The LaunchAgent starts only on request. Keep the lookup out of shell startup files so routine shell commands do not prompt for 1Password access.
+
 ## Conventions
 
 - ES modules everywhere (`"type": "module"`), with 2-space indentation.
