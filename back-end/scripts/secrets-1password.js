@@ -1,15 +1,14 @@
 // Keeps the back end's gitignored secret files in 1Password, so a new machine
 // can rebuild them with one command. Run from back-end/, signed in to the
 // 1Password CLI (`op`):
-//   npm run secrets:pull   # writes .env, prod-env.yaml and credentials.json
+//   npm run secrets:pull   # writes .env and prod-env.yaml
 //   npm run secrets:push   # after changing any of them: updates 1Password and the .tpl files
 //
 // .env and prod-env.yaml are each kept as one item with a concealed field per
 // key, and the committed .env.tpl and prod-env.yaml.tpl point at those fields.
 // They are separate items so a key meant only for local development never
-// reaches App Engine. credentials.json is kept as a document. A push replaces
-// what 1Password holds with the local files, so a key removed locally is
-// removed there too.
+// reaches App Engine. A push replaces what 1Password holds with the local
+// files, so a key removed locally is removed there too.
 import { chmodSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -19,9 +18,8 @@ import { parse } from 'dotenv';
 export const VAULT = 'Blogify Inc.';
 export const ENV_ITEM = 'Blogify back-end env';
 export const PROD_ENV_ITEM = 'Blogify back-end prod env';
-export const CREDENTIALS_DOCUMENT = 'Blogify back-end credentials.json';
 
-const FILES = ['.env', 'prod-env.yaml', 'credentials.json'];
+const FILES = ['.env', 'prod-env.yaml'];
 
 function reference(item, key) {
   return `op://${VAULT}/${item}/${key}`;
@@ -124,20 +122,12 @@ function push() {
     console.log(`prod-env.yaml: saved ${Object.keys(env).join(', ')} to "${PROD_ENV_ITEM}".`);
   }
 
-  if (existsSync('credentials.json')) {
-    op(exists(CREDENTIALS_DOCUMENT)
-      ? ['document', 'edit', CREDENTIALS_DOCUMENT, 'credentials.json', '--vault', VAULT]
-      : ['document', 'create', 'credentials.json', '--title', CREDENTIALS_DOCUMENT, '--vault', VAULT]);
-    console.log(`credentials.json: saved to "${CREDENTIALS_DOCUMENT}".`);
-  }
-
   console.log(`All in the ${VAULT} vault. Commit any change to .env.tpl or prod-env.yaml.tpl.`);
 }
 
 function pull() {
   op(['inject', '--force', '-i', '.env.tpl', '-o', '.env']);
   op(['inject', '--force', '-i', 'prod-env.yaml.tpl', '-o', 'prod-env.yaml']);
-  op(['document', 'get', CREDENTIALS_DOCUMENT, '--vault', VAULT, '--out-file', 'credentials.json', '--force']);
   for (const file of FILES) chmodSync(file, 0o600);
   console.log(`Wrote ${FILES.join(', ')} from the ${VAULT} vault.`);
 }

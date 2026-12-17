@@ -1,9 +1,8 @@
 Build and deploy the app to Google Cloud App Engine.
 
-Prerequisites (both are gitignored; `npm run secrets:pull` in `back-end/` rebuilds them from 1Password):
-- `back-end/prod-env.yaml` — included by `app.yaml`; holds `MONGODB_USERNAME` / `MONGODB_PASSWORD`
-- `back-end/credentials.json` — Firebase service account key read by `server.js` at startup
-If either is missing, stop and tell the user; deploying without them breaks the live app.
+Prerequisite (gitignored; `npm run secrets:pull` in `back-end/` rebuilds it from 1Password):
+- `back-end/prod-env.yaml` — included by `app.yaml`; holds `MONGODB_USERNAME` and `MONGODB_PASSWORD_SECRET` (the Secret Manager version the app reads the password from)
+If it is missing, stop and tell the user; deploying without it breaks the live app. The back end no longer uses `credentials.json`; `.gcloudignore` keeps any leftover copy out of the upload.
 
 Steps:
 1. Build the front-end: run `npm run build` in the `front-end/` directory

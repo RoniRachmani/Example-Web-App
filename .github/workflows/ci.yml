@@ -76,10 +76,12 @@ jobs:
           cache-dependency-path: back-end/package-lock.json
       - run: npm ci
       - run: npm test
-      # credentials.json is a gitignored secret, so server.js is expected to stop when it reads it.
-      # Getting that far means every import in server.js resolved and dotenv.config() ran;
-      # a missing package or export fails earlier with a different error.
+      # There's no database in CI, so server.js is expected to stop when it can't connect.
+      # Getting that far means every import in server.js resolved, dotenv.config() ran and
+      # firebase-admin initialised; a missing package or export fails earlier with a different error.
       - name: Check server.js loads its dependencies
+        env:
+          MONGODB_URI: mongodb://127.0.0.1:9/?serverSelectionTimeoutMS=2000
         run: |
           if timeout 60 node src/server.js 2> err.log; then echo "server.js started unexpectedly"; exit 1; fi
-          grep -q "open './credentials.json'" err.log || { cat err.log; exit 1; }
+          grep -q "ECONNREFUSED" err.log || { cat err.log; exit 1; }

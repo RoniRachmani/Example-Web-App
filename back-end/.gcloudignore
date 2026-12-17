@@ -26,3 +26,5 @@ test/
 scripts/
 backups/
 src/testConnection.js
+# No longer used: Firebase Admin verifies tokens without a key.
+credentials.json
