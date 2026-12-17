@@ -2,4 +2,4 @@
 # Rebuild the real file with `npm run secrets:pull`.
 env_variables:
   MONGODB_USERNAME: "{{ op://Blogify Inc./Blogify back-end prod env/MONGODB_USERNAME }}"
-  MONGODB_PASSWORD: "{{ op://Blogify Inc./Blogify back-end prod env/MONGODB_PASSWORD }}"
+  MONGODB_PASSWORD_SECRET: "{{ op://Blogify Inc./Blogify back-end prod env/MONGODB_PASSWORD_SECRET }}"

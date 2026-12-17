@@ -39,7 +39,7 @@ Branch from `main` and keep PRs focused. History favors imperative subjects such
 
 ## Security & Configuration
 
-Never commit or print `back-end/.env`, `credentials.json`, or `prod-env.yaml`. Follow README instructions for 1Password-backed setup. Preserve consent-gated analytics and keep commenter emails and user IDs out of public API responses.
+Never commit or print `back-end/.env` or `prod-env.yaml`, or the MongoDB password in Secret Manager. Follow README instructions for 1Password-backed setup. Preserve consent-gated analytics and keep commenter emails and user IDs out of public API responses.
 
 ## Agent Instructions
 

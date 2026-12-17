@@ -92,25 +92,32 @@ These files are gitignored. Never commit them.
 
 | File | Used for | Contents |
 | ---- | -------- | -------- |
-| `back-end/credentials.json` | Firebase Admin, to verify sign-in tokens | A Firebase service account key (Firebase console → Project settings → Service accounts → Generate new private key) |
 | `back-end/.env` | Nothing day to day: `npm run dev` and the maintenance scripts read 1Password through `op run`. Only `npm run secrets:push` reads it, so pull it to change a key, push, then delete it | `MONGODB_USERNAME=...` and `MONGODB_PASSWORD=...` |
-| `back-end/prod-env.yaml` | App Engine deploys (included by `app.yaml`) | The same two variables, under `env_variables:` |
+| `back-end/prod-env.yaml` | App Engine deploys (included by `app.yaml`) | `MONGODB_USERNAME` and `MONGODB_PASSWORD_SECRET` (the name of the Secret Manager version holding the password), under `env_variables:` |
 
-All three are kept in 1Password, in the Blogify Inc. vault: `.env` and `prod-env.yaml` as the items "Blogify back-end env" and "Blogify back-end prod env", and `credentials.json` as the document "Blogify back-end credentials.json". The committed `back-end/.env.tpl` and `back-end/prod-env.yaml.tpl` hold no secrets, only references to those fields. With the [1Password CLI](https://developer.1password.com/docs/cli/) signed in, rebuild all three files from `back-end/`:
+Both are kept in 1Password, in the Blogify Inc. vault, as the items "Blogify back-end env" and "Blogify back-end prod env". The committed `back-end/.env.tpl` and `back-end/prod-env.yaml.tpl` hold no secrets, only references to those fields. With the [1Password CLI](https://developer.1password.com/docs/cli/) signed in, rebuild both files from `back-end/`:
 
 ```bash
 npm run secrets:pull
 ```
 
-After you add, change or remove a key, or replace `credentials.json`, run `npm run secrets:push` from `back-end/` to update 1Password and the `.tpl` files, then commit the `.tpl` files. A push replaces what 1Password holds with your local files, so a key you removed locally is removed there too.
+After you add, change or remove a key, run `npm run secrets:push` from `back-end/` to update 1Password and the `.tpl` files, then commit the `.tpl` files. A push replaces what 1Password holds with your local files, so a key you removed locally is removed there too.
 
 Example `prod-env.yaml`:
 
 ```yaml
 env_variables:
   MONGODB_USERNAME: "your-user"
-  MONGODB_PASSWORD: "your-password"
+  MONGODB_PASSWORD_SECRET: "projects/<your-project-id>/secrets/mongodb-password/versions/latest"
 ```
+
+On App Engine the password itself is in Secret Manager, as the secret `mongodb-password`, and `src/secrets.js` reads it at startup. The app runs as its own service account (`service_account` in `app.yaml`), which may only read that secret and write logs. After changing the Atlas password, add it as a new secret version without printing it:
+
+```bash
+op read "op://Blogify Inc./Blogify back-end env/MONGODB_PASSWORD" | gcloud secrets versions add mongodb-password --data-file=- --project=<your-project-id>
+```
+
+The back end needs no Firebase service account key: verifying sign-in tokens only takes the project ID.
 
 To use a different MongoDB, such as a local `mongod`, set `MONGODB_URI` (e.g. `MONGODB_URI=mongodb://localhost:27017`) instead of the username and password.
 
@@ -176,7 +183,7 @@ rm -rf ../back-end/dist && cp -r dist ../back-end/dist
 cd ../back-end && gcloud app deploy --project=<your-project-id>
 ```
 
-`credentials.json` and `prod-env.yaml` must be present in `back-end/` when you deploy. In Claude Code, the `/deploy` command runs these steps, checks for the secret files first and removes old App Engine versions afterwards.
+`prod-env.yaml` must be present in `back-end/` when you deploy. In Claude Code, the `/deploy` command runs these steps, checks for it first and removes old App Engine versions afterwards.
 
 ## Continuous integration
 
