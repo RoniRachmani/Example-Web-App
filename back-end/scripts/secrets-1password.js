@@ -15,7 +15,7 @@ import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { parse } from 'dotenv';
 
-export const VAULT = 'Blogify Inc.';
+export const VAULT = 'Private';
 export const ENV_ITEM = 'Blogify back-end env';
 export const PROD_ENV_ITEM = 'Blogify back-end prod env';
 
