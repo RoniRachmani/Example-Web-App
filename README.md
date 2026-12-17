@@ -95,7 +95,7 @@ These files are gitignored. Never commit them.
 | `back-end/.env` | Nothing day to day: `npm run dev` and the maintenance scripts read 1Password through `op run`. Only `npm run secrets:push` reads it, so pull it to change a key, push, then delete it | `MONGODB_USERNAME=...` and `MONGODB_PASSWORD=...` |
 | `back-end/prod-env.yaml` | App Engine deploys (included by `app.yaml`) | `MONGODB_USERNAME` and `MONGODB_PASSWORD_SECRET` (the name of the Secret Manager version holding the password), under `env_variables:` |
 
-Both are kept in 1Password, in the Blogify Inc. vault, as the items "Blogify back-end env" and "Blogify back-end prod env". The committed `back-end/.env.tpl` and `back-end/prod-env.yaml.tpl` hold no secrets, only references to those fields. With the [1Password CLI](https://developer.1password.com/docs/cli/) signed in, rebuild both files from `back-end/`:
+Both are kept in 1Password, in the Private vault, as the items "Blogify back-end env" and "Blogify back-end prod env". The committed `back-end/.env.tpl` and `back-end/prod-env.yaml.tpl` hold no secrets, only references to those fields. With the [1Password CLI](https://developer.1password.com/docs/cli/) signed in, rebuild both files from `back-end/`:
 
 ```bash
 npm run secrets:pull
@@ -114,7 +114,7 @@ env_variables:
 On App Engine the password itself is in Secret Manager, as the secret `mongodb-password`, and `src/secrets.js` reads it at startup. The app runs as its own service account (`service_account` in `app.yaml`), which may only read that secret and write logs. After changing the Atlas password, add it as a new secret version without printing it:
 
 ```bash
-op read "op://Blogify Inc./Blogify back-end env/MONGODB_PASSWORD" | gcloud secrets versions add mongodb-password --data-file=- --project=<your-project-id>
+op read "op://Private/Blogify back-end env/MONGODB_PASSWORD" | gcloud secrets versions add mongodb-password --data-file=- --project=<your-project-id>
 ```
 
 The back end needs no Firebase service account key: verifying sign-in tokens only takes the project ID.
