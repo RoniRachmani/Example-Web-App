@@ -5,10 +5,8 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
 import { saveDisplayName, validateDisplayName } from '../displayName';
 import FormField from '../FormField';
-import { emailError, focusFirstInvalid } from '../formValidation';
+import { MIN_PASSWORD_LENGTH, emailError, focusFirstInvalid } from '../formValidation';
 import { authErrorMessage } from '../errorMessages';
-
-const MIN_PASSWORD_LENGTH = 6;
 
 export default function CreateAccountPage() {
   const [displayName, setDisplayName] = useState('');

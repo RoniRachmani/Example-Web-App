@@ -1,14 +1,19 @@
 // Messages people can act on, instead of Firebase's and Axios's raw errors
 // (e.g. "Firebase: Error (auth/invalid-credential).").
 
+import { MIN_PASSWORD_LENGTH } from './formValidation';
+
+const PASSWORD_TOO_SHORT = `Passwords must be at least ${MIN_PASSWORD_LENGTH} characters.`;
+
 const AUTH_MESSAGES = {
   'auth/invalid-credential': 'Incorrect email or password.',
   'auth/wrong-password': 'Incorrect email or password.',
   'auth/user-not-found': 'Incorrect email or password.',
   'auth/invalid-email': 'Please enter a valid email address.',
   'auth/missing-password': 'Please enter a password.',
-  'auth/weak-password': 'Passwords must be at least 6 characters.',
-  'auth/password-does-not-meet-requirements': 'Please choose a stronger password.',
+  'auth/weak-password': PASSWORD_TOO_SHORT,
+  // The policy's only rule is the minimum length.
+  'auth/password-does-not-meet-requirements': PASSWORD_TOO_SHORT,
   'auth/email-already-in-use': 'An account with this email already exists. Try logging in instead.',
   'auth/user-disabled': 'This account has been disabled.',
   'auth/too-many-requests': 'Too many attempts. Please wait a few minutes and try again.',
