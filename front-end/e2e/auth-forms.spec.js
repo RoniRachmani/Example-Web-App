@@ -71,14 +71,14 @@ test.describe('log-in and sign-up forms', () => {
 
   test('shows every sign-up problem at once and states the password rule up front', async ({ page, firebase }) => {
     await page.goto('/create-account');
-    await expect(page.getByLabel('Password', { exact: true })).toHaveAccessibleDescription('At least 6 characters.');
+    await expect(page.getByLabel('Password', { exact: true })).toHaveAccessibleDescription('At least 8 characters.');
 
-    await page.getByLabel('Password', { exact: true }).fill('abc');
+    await page.getByLabel('Password', { exact: true }).fill('seven77');
     await page.getByRole('button', { name: 'Create account' }).click();
 
     await expect(page.getByText('Please enter a display name.')).toBeVisible();
     await expect(page.getByText('Please enter your email address.')).toBeVisible();
-    await expect(page.getByText('Passwords must be at least 6 characters.')).toBeVisible();
+    await expect(page.getByText('Passwords must be at least 8 characters.')).toBeVisible();
     await expect(page.getByLabel('Display name')).toBeFocused();
     expect(firebase.calls).not.toContain('accounts:signUp');
   });
