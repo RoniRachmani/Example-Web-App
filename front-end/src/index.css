@@ -16,7 +16,6 @@
   --link-hover: var(--accent-hover);
 
   --sans: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --serif: 'Iowan Old Style', Charter, 'Bitstream Charter', Georgia, serif;
   --radius: 10px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
@@ -76,23 +75,21 @@ h2 {
   margin: 2em 0 0.6em;
 }
 
-/* Reading text: a serif at a comfortable size and line length */
+/* Reading text: about 70 characters a line at the 18px reading size */
 main p {
-  max-width: 68ch;
+  max-width: 35rem;
 }
 
 main > p {
-  font-family: var(--serif);
   font-size: 1.125rem;
   line-height: 1.65;
 }
 
-/* Small print and controls inside the reading column stay in the sans */
+/* Small print and controls inside the reading column stay at the base size */
 main > p.article-details,
 main > p.form-error,
 main > p[role='status'],
 main:has(> form) > p {
-  font-family: var(--sans);
   font-size: 1rem;
 }
 
@@ -359,7 +356,9 @@ a.article-link:hover :is(h2, h3) {
   text-decoration-color: var(--accent);
 }
 
+/* Previews are two short lines, so they use the card's full width */
 a.article-link p {
+  max-width: none;
   margin: 0;
   color: var(--muted);
   font-weight: 400;
