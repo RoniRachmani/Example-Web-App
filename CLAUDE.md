@@ -47,6 +47,8 @@ For agents, the 1Password setup from `https://www.1password.dev/agent-setup/prom
 
 The Firebase *web* config in `front-end/src/firebase.js` is public by design and is not a secret.
 
+Audit logs (set up in the Cloud console, not in this repo): Admin Activity logs stay 400 days in the locked `_Required` bucket. Data Access logs are on only for Secret Manager, and the `audit-data-access` sink copies them to a bucket of the same name that keeps them 400 days (`_Default` keeps 30). Two log-based alerts email the owner: "IAM or service account change" (any `SetIamPolicy`, including on the secret or a service account, and service account or key creation) and "Secret read by someone other than the app" (any `AccessSecretVersion` not made as `blogify-app`). If you add a service account or secret, check these filters still fit.
+
 
 ## Google Cloud documentation on the owner's Mac
 
@@ -64,7 +66,7 @@ Approve Touch ID if 1Password asks. Once the job finishes, open Claude Desktop o
 
 - ES modules everywhere (`"type": "module"`), with 2-space indentation.
 - Match the existing style: function components, and `async/await` with Axios.
-- Node 24 is the target in CI and on App Engine (`runtime: nodejs24`). Keep `.nvmrc`, `app.yaml` and CI in sync.
+- Node 26 is the target in CI and on App Engine (`runtime: nodejs26`). Keep `.nvmrc`, `app.yaml` and CI in sync.
 - React lint rules come from `@eslint-react/eslint-plugin` plus `eslint-plugin-react-hooks`. Don't add `eslint-plugin-react` back: it doesn't support ESLint 10.
 - `back-end/src/text.js` and `front-end/src/text.js` (text limits and display-name clean-up) must stay identical. Edit one and copy it over; a back-end test fails if they differ.
 - The `overrides` blocks in both `package.json` files pin transitive dependencies to fix security advisories. Don't remove entries without checking `npm audit`. Use a caret range, not an exact version: Dependabot can't move past an exact override. `.github/workflows/security-auto-fix.yml` runs daily and opens a PR for advisories Dependabot can't fix (`.github/scripts/fix-advisories.js`); it auto-merges after CI unless a package changes major version. It needs the `SECURITY_AUTOFIX_TOKEN` repo secret, a fine-grained token limited to this repo with Contents and Pull requests write access.

@@ -171,7 +171,7 @@ button {
   transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), color 0.2s var(--ease), transform 0.1s var(--ease);
 }
 
-button:hover {
+button:hover:not(:disabled, [aria-disabled='true']) {
   border-color: var(--accent);
   background-color: var(--surface);
 }
@@ -184,20 +184,23 @@ button.button-primary,
   border-color: var(--accent);
 }
 
-button.button-primary:hover,
-.auth-form button[type='submit']:hover,
-.comment-form button[type='submit']:hover {
+button.button-primary:hover:not(:disabled, [aria-disabled='true']),
+.auth-form button[type='submit']:hover:not(:disabled),
+.comment-form button[type='submit']:hover:not(:disabled, [aria-disabled='true']) {
   background-color: var(--accent-hover);
   border-color: var(--accent-hover);
 }
 
-button:disabled {
+/* aria-disabled: still focusable, so keyboard focus isn't dropped when a
+   button disables itself (Upvote, Add comment) */
+button:disabled,
+button[aria-disabled='true'] {
   opacity: 0.6;
   cursor: default;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  button:active:not(:disabled) {
+  button:active:not(:disabled, [aria-disabled='true']) {
     transform: translateY(1px);
   }
 }
@@ -340,7 +343,7 @@ a.article-link:hover {
 }
 
 /* The title stays underlined, so it reads as a link before hover */
-a.article-link h3 {
+a.article-link :is(h2, h3) {
   margin: 0 0 0.4em;
   font-size: 1.25rem;
   line-height: 1.3;
@@ -352,7 +355,7 @@ a.article-link h3 {
   transition: text-decoration-color 0.2s var(--ease);
 }
 
-a.article-link:hover h3 {
+a.article-link:hover :is(h2, h3) {
   text-decoration-color: var(--accent);
 }
 
@@ -438,7 +441,8 @@ textarea:focus-visible {
   border-color: var(--accent);
 }
 
-input[aria-invalid='true'] {
+input[aria-invalid='true'],
+textarea[aria-invalid='true'] {
   border: 2px solid var(--error);
 }
 
@@ -501,7 +505,6 @@ textarea {
 }
 
 .consent-banner button {
-  min-height: 40px;
   padding: 0.4em 1em;
 }
 

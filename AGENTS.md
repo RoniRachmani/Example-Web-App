@@ -12,7 +12,7 @@ Blogify uses React/Vite, Express, MongoDB, and Firebase Authentication. Run comm
 
 ## Build, Test, and Development Commands
 
-Use Node 24 (`nvm use`), matching `.nvmrc` and CI. Run `npm ci` in both packages first.
+Use Node 26 (`nvm use`), matching `.nvmrc` and CI. Run `npm ci` in both packages first.
 
 | Directory | Command | Purpose |
 | --- | --- | --- |
