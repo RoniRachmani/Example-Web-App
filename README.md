@@ -36,7 +36,7 @@ Have a product tool or workflow worth exploring? [Open an issue](https://github.
 | Front end  | React 19, React Router 7 (data loaders), Vite, Axios, Firebase Web SDK, plain CSS |
 | Back end   | Node.js 24, Express 5, MongoDB Node driver, Firebase Admin SDK |
 | Data       | MongoDB Atlas |
-| Hosting    | Google Cloud App Engine (standard, `nodejs24` runtime) |
+| Hosting    | Google Cloud App Engine (standard, `nodejs26` runtime) |
 | Tooling    | ESLint 10, `node:test`, GitHub Actions, Dependabot, Claude Code |
 
 ## Project structure
