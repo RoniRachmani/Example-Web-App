@@ -9,7 +9,7 @@ export default function ArticlesListPage() {
     <>
     <title>Articles | Blogify</title>
     <h1>Articles</h1>
-    <ArticlesList articles={articles} stats={stats} />
+    <ArticlesList articles={articles} stats={stats} Heading='h2' />
     </>
   );
 }

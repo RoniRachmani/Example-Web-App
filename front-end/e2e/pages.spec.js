@@ -63,7 +63,7 @@ test.describe('pages', () => {
 
       const background = await page.evaluate(() => getComputedStyle(document.documentElement).backgroundColor);
       const link = page.locator('a.article-link').first();
-      for (const element of [link.locator('h3'), link.locator('p').first(), link.locator('p.article-details')]) {
+      for (const element of [link.locator('h2'), link.locator('p').first(), link.locator('p.article-details')]) {
         const color = await element.evaluate(e => getComputedStyle(e).color);
         expect(contrast(color, background), `${color} on ${background}`).toBeGreaterThanOrEqual(4.5);
       }

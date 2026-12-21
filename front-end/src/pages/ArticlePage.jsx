@@ -39,6 +39,7 @@ export default function ArticlePage() {
   const logInLink = (anchor = '') => <Link to='/login' state={{ from: '/articles/' + name + anchor }}>Log in</Link>;
 
   async function onUpvoteClicked() {
+    if (upvoted || isUpvoting) return;
     setIsUpvoting(true);
     setUpvoteError('');
     try {
@@ -80,7 +81,8 @@ export default function ArticlePage() {
     {!data.unavailable && (
       <div className='article-upvote'>
         {user && (
-          <button className='button-primary' disabled={upvoted || isUpvoting} onClick={onUpvoteClicked}>
+          // aria-disabled, not disabled, so the button keeps keyboard focus once it's pressed
+          <button className='button-primary' aria-disabled={upvoted || isUpvoting} onClick={onUpvoteClicked}>
             {upvoted ? 'Upvoted' : 'Upvote'}
           </button>
         )}
