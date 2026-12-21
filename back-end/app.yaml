@@ -1,6 +1,6 @@
 includes:
   - prod-env.yaml
-runtime: nodejs24
+runtime: nodejs26
 
 # A dedicated account with no project roles; it may only read the
 # mongodb-password secret and write logs. Not the default account, which has Editor.
