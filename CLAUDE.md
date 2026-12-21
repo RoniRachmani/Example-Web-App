@@ -47,6 +47,8 @@ For agents, the 1Password setup from `https://www.1password.dev/agent-setup/prom
 
 The Firebase *web* config in `front-end/src/firebase.js` is public by design and is not a secret.
 
+Audit logs (set up in the Cloud console, not in this repo): Admin Activity logs stay 400 days in the locked `_Required` bucket. Data Access logs are on only for Secret Manager, and the `audit-data-access` sink copies them to a bucket of the same name that keeps them 400 days (`_Default` keeps 30). Two log-based alerts email the owner: "IAM or service account change" (any `SetIamPolicy`, including on the secret or a service account, and service account or key creation) and "Secret read by someone other than the app" (any `AccessSecretVersion` not made as `blogify-app`). If you add a service account or secret, check these filters still fit.
+
 
 ## Google Cloud documentation on the owner's Mac
 
