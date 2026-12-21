@@ -12,7 +12,8 @@ function preview(text) {
 
 // `stats` is what loadArticleStats resolved to. An article with no counts
 // (the request failed, or it isn't in the database yet) shows only its reading time.
-export default function ArticlesList({ articles, stats = {} }) {
+// `Heading` keeps the outline in order: h2 right under a page's h1, h3 under an h2.
+export default function ArticlesList({ articles, stats = {}, Heading = 'h3' }) {
   return (
     <>
     {articles.map(a => {
@@ -24,7 +25,7 @@ export default function ArticlesList({ articles, stats = {} }) {
 
       return (
         <Link className='article-link' key={a.name} to={'/articles/' + a.name}>
-          <h3>{a.title}</h3>
+          <Heading>{a.title}</Heading>
           <p>{preview(a.content[0])}</p>
           <p className='article-details'>{details.join(' · ')}</p>
         </Link>
