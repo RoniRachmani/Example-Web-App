@@ -184,4 +184,39 @@ test.describe('pages', () => {
     await page.goto('/articles/learn-react');
     await expect(page.locator('main > p.article-details')).toHaveText(/ · 1 upvote$/);
   });
+
+  for (const [label, viewport] of [['mobile', { width: 412, height: 823 }], ['desktop', { width: 1350, height: 940 }]]) {
+    test(`avoids layout shifts and console errors on initial ${label} load`, async ({ page }) => {
+      const errors = [];
+      const gapiRequests = [];
+      page.on('console', message => {
+        if (message.type() === 'error') errors.push(message.text());
+      });
+      page.on('request', request => {
+        if (new URL(request.url()).hostname === 'apis.google.com') gapiRequests.push(request.url());
+      });
+
+      await page.setViewportSize(viewport);
+      await page.addInitScript(() => {
+        window.__cls = 0;
+        new PerformanceObserver(list => {
+          for (const entry of list.getEntries()) {
+            if (!entry.hadRecentInput) window.__cls += entry.value;
+          }
+        }).observe({ type: 'layout-shift', buffered: true });
+      });
+
+      await page.route('**/api/articles', async route => {
+        await new Promise(resolve => setTimeout(resolve, 150));
+        await route.fallback();
+      });
+
+      await page.goto('/');
+      await expect(page.locator('a.article-link p.article-details').first()).toHaveText(/upvote/);
+      const cls = await page.evaluate(() => window.__cls);
+      expect(cls, `CLS on ${label}`).toBeLessThan(0.05);
+      expect(errors).toEqual([]);
+      expect(gapiRequests).toEqual([]);
+    });
+  }
 });

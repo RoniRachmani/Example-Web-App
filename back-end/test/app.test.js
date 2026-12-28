@@ -124,6 +124,7 @@ describe('articles API', () => {
       fs.mkdirSync(path.join(distDir, 'assets'));
       fs.writeFileSync(path.join(distDir, 'index.html'), '<script src="/assets/index-abc123.js"></script>');
       fs.writeFileSync(path.join(distDir, 'favicon.svg'), '<svg xmlns="http://www.w3.org/2000/svg"/>');
+      fs.writeFileSync(path.join(distDir, 'robots.txt'), 'User-agent: *\nAllow: /\n');
       fs.writeFileSync(path.join(distDir, 'assets/index-abc123.js'), 'console.log(1)');
 
       stopServer();
@@ -154,6 +155,13 @@ describe('articles API', () => {
       const res = await request('GET', '/favicon.svg', { headers: revalidate });
       assertAlwaysSentInFull(res);
       assert.match(res.headers.get('content-type'), /svg/);
+    });
+
+    it('serves robots.txt as plain text instead of index.html', async () => {
+      const res = await request('GET', '/robots.txt', { headers: revalidate });
+      assertAlwaysSentInFull(res);
+      assert.match(res.headers.get('content-type'), /text\/plain/);
+      assert.match(await res.text(), /User-agent: \*/);
     });
 
     it('lets browsers keep hashed assets for good', async () => {

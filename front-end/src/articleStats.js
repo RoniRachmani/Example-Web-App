@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import axios from 'axios';
 
 const WORDS_PER_MINUTE = 200;
@@ -12,6 +13,21 @@ export async function loadArticleStats() {
   } catch {
     return {};
   }
+}
+
+// Resolves an in-flight loadArticleStats() promise without blocking the first paint.
+export function useArticleStats(statsPromise) {
+  const [stats, setStats] = useState({});
+
+  useEffect(() => {
+    let cancelled = false;
+    Promise.resolve(statsPromise).then(result => {
+      if (!cancelled) setStats(result);
+    });
+    return () => { cancelled = true; };
+  }, [statsPromise]);
+
+  return stats;
 }
 
 export function readingMinutes(article) {

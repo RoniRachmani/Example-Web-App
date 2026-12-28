@@ -1,5 +1,6 @@
 import { NavLink } from "react-router-dom";
-import { getAuth, signOut } from 'firebase/auth';
+import { signOut } from 'firebase/auth';
+import { auth } from './firebase';
 import useUser from "./useUser";
 
 export default function NavBar() {
@@ -34,7 +35,7 @@ export default function NavBar() {
           )}
           <li className={user ? undefined : 'nav-account'}>
             {user
-              ? <button onClick={() => signOut(getAuth())}>Log out</button>
+              ? <button onClick={() => signOut(auth)}>Log out</button>
               : <NavLink to='/login'>Log in</NavLink>}
           </li>
           </>

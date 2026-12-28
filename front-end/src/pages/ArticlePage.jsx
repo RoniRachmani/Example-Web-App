@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useParams, useLoaderData, useLocation } from 'react-router-dom';
 import axios from 'axios';
-import { getAuth } from 'firebase/auth';
+import { auth } from '../firebase';
 import CommentsList from '../CommentsList';
 import AddCommentForm from '../AddCommentForm';
 import articles from '../article-content';
@@ -116,7 +116,6 @@ export async function loader({ params }) {
 
   // A signed-in visitor sends their token, so the response says whether they've
   // already upvoted. Wait for Firebase to restore the session first.
-  const auth = getAuth();
   await auth.authStateReady();
 
   // The text is static, so a failed request still shows the article, just without

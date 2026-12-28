@@ -2,7 +2,8 @@ import AuthContext from '../AuthContext';
 import { authDestination } from '../authDestination';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { getAuth, signInWithEmailAndPassword } from 'firebase/auth';
+import { signInWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../firebase';
 import FormField from '../FormField';
 import { emailError, focusFirstInvalid } from '../formValidation';
 import { authErrorMessage } from '../errorMessages';
@@ -35,7 +36,7 @@ export default function LoginPage() {
 
     setIsSubmitting(true);
     try {
-      await signInWithEmailAndPassword(getAuth(), email, password);
+      await signInWithEmailAndPassword(auth, email, password);
       navigate(authDestination(state));
     } catch (err) {
       setError(authErrorMessage(err));

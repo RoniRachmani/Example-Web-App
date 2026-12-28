@@ -148,6 +148,11 @@ a.skip-link:focus {
   text-decoration: underline;
 }
 
+main {
+  flex: 1;
+  display: flow-root;
+}
+
 main:focus {
   outline: none;
 }

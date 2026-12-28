@@ -2,7 +2,8 @@ import AuthContext from '../AuthContext';
 import { authDestination } from '../authDestination';
 import { useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { getAuth, createUserWithEmailAndPassword } from 'firebase/auth';
+import { createUserWithEmailAndPassword } from 'firebase/auth';
+import { auth } from '../firebase';
 import { saveDisplayName, validateDisplayName } from '../displayName';
 import FormField from '../FormField';
 import { MIN_PASSWORD_LENGTH, emailError, focusFirstInvalid } from '../formValidation';
@@ -56,7 +57,7 @@ export default function CreateAccountPage() {
 
     let user;
     try {
-      ({ user } = await createUserWithEmailAndPassword(getAuth(), email, password));
+      ({ user } = await createUserWithEmailAndPassword(auth, email, password));
     } catch (err) {
       setError(authErrorMessage(err));
       setIsSubmitting(false);

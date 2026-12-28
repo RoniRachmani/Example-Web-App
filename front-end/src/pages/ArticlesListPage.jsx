@@ -1,9 +1,11 @@
 import { useLoaderData } from 'react-router-dom';
 import ArticlesList from "../ArticlesList";
 import articles from "../article-content";
+import { useArticleStats } from '../articleStats';
 
 export default function ArticlesListPage() {
-  const stats = useLoaderData();
+  const { statsPromise } = useLoaderData();
+  const stats = useArticleStats(statsPromise);
 
   return (
     <>

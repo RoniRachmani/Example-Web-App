@@ -1,11 +1,13 @@
 import { Link, useLoaderData } from 'react-router-dom';
 import ArticlesList from '../ArticlesList';
 import articles from '../article-content';
+import { useArticleStats } from '../articleStats';
 
 const POPULAR_COUNT = 2;
 
 export default function HomePage() {
-  const stats = useLoaderData();
+  const { statsPromise } = useLoaderData();
+  const stats = useArticleStats(statsPromise);
   // Most upvoted first. Ties, and articles with no counts, keep their usual order.
   const popular = articles
     .toSorted((a, b) => (stats[b.name]?.upvotes ?? 0) - (stats[a.name]?.upvotes ?? 0))
