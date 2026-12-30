@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { getAuth, sendPasswordResetEmail } from 'firebase/auth';
+import { sendPasswordResetEmail } from 'firebase/auth';
+import { auth } from '../firebase';
 import FormField from '../FormField';
 import { emailError, focusFirstInvalid } from '../formValidation';
 import { authErrorMessage } from '../errorMessages';
@@ -27,7 +28,7 @@ export default function ResetPasswordPage() {
 
     setIsSubmitting(true);
     try {
-      await sendPasswordResetEmail(getAuth(), email);
+      await sendPasswordResetEmail(auth, email);
       setSentTo(email);
     } catch (err) {
       setError(authErrorMessage(err));

@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Link, Outlet } from 'react-router-dom';
 import NavBar from './NavBar';
 import ConsentBanner from './ConsentBanner';
@@ -30,7 +31,9 @@ export default function Layout({ children }) {
       <NavBar />
     </header>
     <main id='main' tabIndex={-1}>
-      {children ?? <Outlet />}
+      <Suspense fallback={<p role='status'>Loading Blogify…</p>}>
+        {children ?? <Outlet />}
+      </Suspense>
     </main>
     <footer>
       <button className='link-button' onClick={() => setConsent(null)}>Cookie settings</button>

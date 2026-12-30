@@ -1,7 +1,10 @@
 #root {
   max-width: 48rem;
+  min-height: 100vh;
   margin: 0 auto;
   padding: 0 2rem;
+  display: flex;
+  flex-direction: column;
 }
 
 @media (max-width: 600px) {
